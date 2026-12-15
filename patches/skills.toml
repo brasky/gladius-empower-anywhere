@@ -1,0 +1,30 @@
+# Empower Self is the CastleGreyskull skill (Ursula and Valens) in data/config/skills.tok.
+# Vanilla has no SKILLRANGE, so the only legal target is the caster's own square.
+# The patches let it target any square on the map (32, "Square" + "any square"), anchor
+# the effect on the caster (0, "SourceSquare") and keep the caster from turning to face
+# the chosen square ("dontface"). The buff itself is unchanged.
+# The file uses CRLF line endings; each find starts at the unique SKILLCREATE line.
+
+# Ursula Empower Self: targeting
+[[replace]]
+file = "data/config/skills.tok"
+find = "SKILLCREATE: \"Ursula CastleGreyskull\", \"Support\", \"One Time\"\r\nSKILLUSECLASS: \"Ursula\"\r\nSKILLDISPLAYNAMEID: 3615\r\nSKILLDESCRIPTIONID: 4729\r\nSKILLLEVEL: 0\r\nSKILLJOBPOINTCOST: 0\r\nSKILLCOSTS: 1.2, 20\r\nSKILLMETER: \"None\", 0, 0\r\n"
+with = "SKILLCREATE: \"Ursula CastleGreyskull\", \"Support\", \"One Time\"\r\nSKILLUSECLASS: \"Ursula\"\r\nSKILLDISPLAYNAMEID: 3615\r\nSKILLDESCRIPTIONID: 4729\r\nSKILLLEVEL: 0\r\nSKILLJOBPOINTCOST: 0\r\nSKILLCOSTS: 1.2, 20\r\nSKILLATTRIBUTE: \"dontface\"\r\nSKILLRANGE: 32, \"Square\"\r\nSKILLTARGETCONDITION: \"any square\"\r\nSKILLMETER: \"None\", 0, 0\r\n"
+
+# Ursula Empower Self: effect lands on the caster
+[[replace]]
+file = "data/config/skills.tok"
+find = "SKILLSOUND: \"037.037\"\r\nSKILLEFFECT: \"Status Only\", 100, 0\r\nSKILLSTATUS: \"supercharge\", 100, 0\r\n"
+with = "SKILLSOUND: \"037.037\"\r\nSKILLEFFECT: \"Status Only\", 100, 0\r\nSKILLEFFECTRANGE: 0, \"SourceSquare\"\r\nSKILLSTATUS: \"supercharge\", 100, 0\r\n"
+
+# Valens Empower Self: targeting
+[[replace]]
+file = "data/config/skills.tok"
+find = "SKILLCREATE: \"Valens CastleGreyskull\", \"Support\", \"One Time\"\r\nSKILLUSECLASS: \"Valens\"\r\nSKILLDISPLAYNAMEID: 3804\r\nSKILLDESCRIPTIONID: 4742\r\nSKILLLEVEL: 0\r\nSKILLJOBPOINTCOST: 0\r\nSKILLCOSTS: 1.2, 20\r\nSKILLMETER: \"None\", 0, 0\r\n"
+with = "SKILLCREATE: \"Valens CastleGreyskull\", \"Support\", \"One Time\"\r\nSKILLUSECLASS: \"Valens\"\r\nSKILLDISPLAYNAMEID: 3804\r\nSKILLDESCRIPTIONID: 4742\r\nSKILLLEVEL: 0\r\nSKILLJOBPOINTCOST: 0\r\nSKILLCOSTS: 1.2, 20\r\nSKILLATTRIBUTE: \"dontface\"\r\nSKILLRANGE: 32, \"Square\"\r\nSKILLTARGETCONDITION: \"any square\"\r\nSKILLMETER: \"None\", 0, 0\r\n"
+
+# Valens Empower Self: effect lands on the caster
+[[replace]]
+file = "data/config/skills.tok"
+find = "SKILLSOUND: \"024.024\"\r\nSKILLEFFECT: \"Status Only\", 100, 0\r\nSKILLSTATUS: \"supercharge\", 100, 0\r\n"
+with = "SKILLSOUND: \"024.024\"\r\nSKILLEFFECT: \"Status Only\", 100, 0\r\nSKILLEFFECTRANGE: 0, \"SourceSquare\"\r\nSKILLSTATUS: \"supercharge\", 100, 0\r\n"

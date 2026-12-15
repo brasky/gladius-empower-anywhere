@@ -1,0 +1,6 @@
+id = "empower-anywhere"
+name = "Empower Anywhere"
+version = "0.1.0"
+game = "4C410008"
+category = "Quality of Life"
+description = "Empower Self no longer makes you move the cursor back onto yourself. Press A on any square and the caster still gets the buff."
